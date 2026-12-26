@@ -1,17 +1,12 @@
 import siemens from './media/Siemens_AG_logo.svg'
 import schneider from './media/SchneiderElectric_Logo.svg'
 
+import album from './album.json'
+
 const photosByPath = import.meta.glob('./media/*.jpg', {eager:true, import:'default'})
-export const photos = [
-  ['2734','高尔夫练习场上，准备挥杆的侧影','练习场的午后'],
-  ['1451','从楼下仰望双子塔和蓝天','双子塔'],
-  ['0621','银幕上的动画场景','灯暗下来的时候'],
-  ['1122','院落里层层飞檐的塔','抬头看屋檐'],
-  ['1960','演唱会舞台和观众席','在现场听歌'],
-  ['1551','手里拿着印有招财猫的纸签','抽到一只猫'],
-  ['1712','从街口仰望台北 101','台北 · 街角的 101'],
-  ['2807','蓝色灯光下的演出舞台','蓝色的夜场']
-].map(([id,alt,caption])=>({src:photosByPath['./media/'+id+'.jpg'],alt,caption}))
+export const photos = album.map(([id,caption,alt])=>({
+  src:photosByPath['./media/'+id+'.jpg'], alt, caption
+}))
 
 export const experience = [
   {
