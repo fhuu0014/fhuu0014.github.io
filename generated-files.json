@@ -1,9 +1,24 @@
 [
+  ".nojekyll",
+  "404.html",
+  "assets/0621-tw12v02s.jpg",
+  "assets/1122-DnyUNVTU.jpg",
+  "assets/1451-DA6pmu1k.jpg",
+  "assets/1551-DjaLsqGZ.jpg",
+  "assets/1712-MaBQZkrI.jpg",
+  "assets/1960-DwyVt3rY.jpg",
+  "assets/2734-axo1jxdp.jpg",
+  "assets/2807-CmQ1vTTP.jpg",
+  "assets/SchneiderElectric_Logo-CQ64G6XB.svg",
+  "assets/cat-BBhpDddr.svg",
+  "assets/index-B-uZ6R-s.css",
+  "assets/index-Dk0e_LvC.js",
+  "feed.xml",
   "index.html",
   "notes/a-place-to-begin/index.html",
+  "notes/feed-cursor/index.html",
   "notes/leave-a-little-space/index.html",
-  "404.html",
-  "feed.xml",
-  "sitemap.xml",
-  "robots.txt"
+  "notes/wiki-through-mcp/index.html",
+  "robots.txt",
+  "sitemap.xml"
 ]

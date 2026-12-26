@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#e4faf7" />
+  <meta name="description" content="胡枫林，Monash University 人工智能硕士在读。实习经历、个人项目与工程随笔。" />
+  <link rel="icon" href="../../assets/cat-BBhpDddr.svg" />
+  <link rel="alternate" type="application/rss+xml" href="../../feed.xml" title="AI 应用开发" />
+  <title>让 AI 读写团队 Wiki，为什么我没用 RAG？ | 胡枫林 · 随笔归档</title>
+  <script type="module" crossorigin src="../../assets/index-Dk0e_LvC.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/index-B-uZ6R-s.css">
+</head>
+<body><div id="root"><article style="max-width:42rem;margin:4em auto;padding:1rem;line-height:1.8">
+    <a href="../../">胡枫林 · 随笔归档</a><h1>让 AI 读写团队 Wiki，为什么我没用 RAG？</h1><time>2026-12-26</time>
+    <p>开发中踩过的坑，等到第二个人遇见时，往往只剩一句「之前好像有人解决过」。</p>
+    <section id="what"><h2>先留下哪几句话</h2>
+    <p>我在施耐德电气实习，正在做一个团队内部的 AI 知识平台。硬件调试和软件开发都有不少只有同事才知道的细节。一次排查可能留下很长的聊天记录，真正有用的却只有几句话。</p><p>假如一块板子连不上，最后换根线就好了。只写「换线」会误导下一位读者。我希望留下当时的现象、适用的环境、排除了哪些可能，以及怎样验证修复确实有效。</p></section>
+    <section id="write"><h2>让写代码的工具也能改 Wiki</h2>
+    <p>我们把 Wiki 的查询、新增和更新能力通过 MCP 开放给开发工具。我在 Copilot 或 Codex 里排查问题时，就能在自己的权限范围内查阅已有条目，或者把刚验证过的修正提交上去。</p><p>Skills 可以主动从开发过程里提炼一条经验。人来清洗、核对，确认结论和适用范围。后来有人发现遗漏，也能接着更新同一条记录。</p></section>
+    <section id="choice"><h2>这一次，检索可以简单一些</h2>
+    <p>目前没有做 RAG。这个选择有个前提：条目已经有人整理过，问题、环境和结论写得足够清楚，工具能直接查询 Wiki。</p><p>我更在意的是，下一个人碰到相似的报错时，能不能看出这条办法到底适不适用于眼前的机器。</p></section></article></div></body>
+</html>

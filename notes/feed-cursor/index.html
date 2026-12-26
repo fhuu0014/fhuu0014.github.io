@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#e4faf7" />
+  <meta name="description" content="胡枫林，Monash University 人工智能硕士在读。实习经历、个人项目与工程随笔。" />
+  <link rel="icon" href="../../assets/cat-BBhpDddr.svg" />
+  <link rel="alternate" type="application/rss+xml" href="../../feed.xml" title="AI 应用开发" />
+  <title>写 Feed 时，翻到第二页为什么又看见了第一条？ | 胡枫林 · 随笔归档</title>
+  <script type="module" crossorigin src="../../assets/index-Dk0e_LvC.js"></script>
+  <link rel="stylesheet" crossorigin href="../../assets/index-B-uZ6R-s.css">
+</head>
+<body><div id="root"><article style="max-width:42rem;margin:4em auto;padding:1rem;line-height:1.8">
+    <a href="../../">胡枫林 · 随笔归档</a><h1>写 Feed 时，翻到第二页为什么又看见了第一条？</h1><time>2026-12-26</time>
+    <p>最近用 Go 练习写 CGFeed，整理 Redis 有序集合的读写时，我给自己出了道小题。</p>
+    <section id="case"><h2>先在纸上翻两页</h2>
+    <p>假设按时间从新到旧，列表是 A、B、C、D，每次取两条。第一页读完 A 和 B，这时有人发了 X。列表变成 X、A、B、C、D。</p><p>如果第二页仍然跳过两条，就会拿到 B 和 C。B 出现了两次。两次请求里的「第三名」，指向了不同的内容。</p></section>
+    <section id="cursor"><h2>记下上一页停在哪儿</h2>
+    <p>如果每条内容的分数都不同，可以记录 B 的分数。下一页从严格小于它的地方往下找，就能拿到 C 和 D。</p><p>还有个边界：两条内容的分数可能相同。直接排除整个分数会漏数据。我打算用相同时间戳的样本做测试，再决定怎样把同分条目的次序一起记进游标。</p></section>
+    <section id="status"><h2>目前的进度</h2>
+    <p>我先从注册、登录和 JWT 鉴权写起，最近在整理 Redis 有序集合的增删和按分数查询。上面是分页设计的推演，接下来还要在接口里验证。</p></section></article></div></body>
+</html>

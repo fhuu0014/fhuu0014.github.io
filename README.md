@@ -1,30 +1,28 @@
-# 随便写点
+# 胡枫林 · 个人主页
 
-一个部署在 GitHub Pages 上的轻量中文个人博客。网站没有依赖包、广告、统计脚本或远程字体。
+胡枫林的 React 个人博客。Node.js 24 + npm。依赖在 node_modules，npm 缓存在 .cache/npm。
 
-## 修改内容
+## 本地预览
 
-编辑 `content.json`：`site` 保存博客名字与简介；`posts` 保存文章；about.paragraphs 保存「关于我」的文案。每篇文章有唯一的 `slug`、标题、分类、日期、摘要和若干段落。
+第一次从仓库下载后先运行 `npm ci`。本机已安装依赖，可以直接双击「预览.cmd」，或在项目目录执行以下命令。
 
 ```powershell
-python build.py
-python -m http.server 4173
+npm.cmd run build
+npm.cmd run preview
 ```
 
-打开 http://localhost:4173 预览。运行生成器后，连同生成的 HTML、RSS、站点地图和源文件一起提交到 `main`，GitHub Pages 即可发布。不要只修改生成的 HTML，否则下次生成时会被覆盖。
+打开 http://127.0.0.1:4173/ 。关闭预览终端即可停止服务。修改界面时可用 `npm.cmd run dev` 热更新。预览服务运行时，在另一终端用 `npm.cmd test` 检查本机 Chrome 中的文章、菜单和交互，截图保存在 output/playwright。
 
-## 发布
+## 编辑
 
-仓库 Settings → Pages 的发布来源使用 `main` 分支的根目录。无需数据库或另外租用服务器。
+- content.json 中的 posts 按随笔列表的顺序排列。新文章放在最前面，slug 用小写英文、数字和连字符。保留旧 slug 可沿用旧链接。
+- site 保存联系方式。src/main.jsx 的 Hero 和 Education 组件展示个人介绍和教育背景。src/Bund.jsx 绘制首屏上海天际线。
+- src/portfolio.js 保存项目、实习和照片顺序。src/Deck.jsx 处理拖拽和键盘切换。src/style.css 控制排版和动效。
+- src/media 中的照片是去除原始元数据的网页副本。公司标识来自 Wikimedia Commons 的 [Siemens AG](https://commons.wikimedia.org/wiki/File:Siemens_AG_logo.svg) 与 [Schneider Electric](https://commons.wikimedia.org/wiki/File:SchneiderElectric_Logo.svg)。
+- .legacy 是本机第一版备份，.audit 是本地核对记录。二者均不参与构建。
 
-## 公开内容
+## GitHub Pages
 
-第一版只使用这次建站对话中已确认的信息：创建个人博客、使用 GitHub Pages、希望记录学习与尝试，并保留未公开项目的细节。未推测或添加真实姓名、联系方式、学校、公司、所在地、任职或项目业绩。开站文章由 AI 根据本次对话协助起草，可继续修改。
+站点地址为 https://fhuu0014.github.io/hufenglin385-sketch.github.io/ 。Pages 从 main 分支的根目录发布。
 
-所有随仓库提交的文件都可公开访问。不要把私人笔记、身份资料、密钥、内部文档或未公开项目实现加入这个仓库。
-
-## 设计与图片
-
-设计方向参考 [Refero / Apple](https://styles.refero.design/style/aecac5da-f397-4ddf-b71f-de1efc434cb8)，已按中文博客重新排版。
-
-封面为 Unsplash 产品摄影，非博主个人照片。图片源：https://images.unsplash.com/photo-1496181133206-80ce9b88a853 。本地版本仅做格式与尺寸优化，依据 [Unsplash License](https://unsplash.com/license) 使用。
+React 入口在 src/index.html。根目录的 index.html、assets、notes、404.html、RSS 和站点地图由构建生成。修改源码后运行 `npm run build:pages`，再检查 Git 差异并提交发布文件和源码。命令本身不会推送。站点地址变更时，更新 scripts/pages.mjs 的默认 URL 或通过 SITE_URL 指定完整地址。

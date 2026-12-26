@@ -4,3 +4,8 @@ assets/lake-source.jpg
 node_modules/
 __pycache__/
 .DS_Store
+
+.cache/
+dist/
+.audit/
+.legacy/
