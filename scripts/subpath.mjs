@@ -3,7 +3,7 @@ const photos=JSON.parse(readFileSync('src/album.json','utf8'))
 import {preview} from 'vite'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
-const prefix='/hufenglin385-sketch.github.io/'
+const prefix='/preview/'
 const server=await preview({base:prefix,preview:{port:4187,host:'127.0.0.1',open:false}})
 try{
   const browser=await chromium.launch({channel:'chrome'})

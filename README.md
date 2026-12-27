@@ -23,6 +23,6 @@ npm.cmd run preview
 
 ## GitHub Pages
 
-站点地址为 https://fhuu0014.github.io/hufenglin385-sketch.github.io/ 。Pages 从 main 分支的根目录发布。
+站点地址为 https://fhuu0014.github.io/ 。Pages 从 main 分支的根目录发布。构建时会在 hufenglin385-sketch.github.io/ 下生成旧首页和随笔的跳转页，并保留原 RSS 订阅入口。
 
 React 入口在 src/index.html。根目录的 index.html、assets、notes、404.html、RSS 和站点地图由构建生成。修改源码后运行 `npm run build:pages`，再检查 Git 差异并提交发布文件和源码。命令本身不会推送。站点地址变更时，更新 scripts/pages.mjs 的默认 URL 或通过 SITE_URL 指定完整地址。

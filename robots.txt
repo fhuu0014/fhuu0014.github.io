@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://fhuu0014.github.io/hufenglin385-sketch.github.io/sitemap.xml
+Sitemap: https://fhuu0014.github.io/sitemap.xml

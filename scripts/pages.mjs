@@ -1,13 +1,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const { site, posts } = JSON.parse(readFileSync('content.json', 'utf8'))
-const home = new URL((process.env.SITE_URL || 'https://fhuu0014.github.io/hufenglin385-sketch.github.io/').replace(/\/?$/, '/'))
+const home = new URL((process.env.SITE_URL || 'https://fhuu0014.github.io/').replace(/\/?$/, '/'))
 if (!['http:', 'https:'].includes(home.protocol)) throw new Error('Invalid SITE_URL')
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const name = escape(site.name || '随便写点')
 const write = (path, content) => writeFileSync('dist/' + path, content)
-const template = readFileSync('dist/index.html', 'utf8')
+const html = readFileSync('dist/index.html', 'utf8')
+const canonical = url => '<link rel="canonical" href="' + url + '" />'
+write('index.html', html.replace('</head>', () => canonical(escape(home.href)) + '</head>'))
+const template = html
   .replace(/((?:src|href)=["'])\.\//g, '$1../../')
 const root = '<div id="root"></div>'
 if (!template.includes(root)) throw new Error('Missing React mount point')
@@ -30,6 +33,7 @@ const items = posts.map(post => {
   mkdirSync('dist/' + path, { recursive: true })
   write(path + 'index.html', template
     .replace(/<title>.*?<\/title>/s, () => `<title>${title} | ${name}</title>`)
+    .replace('</head>', () => canonical(url) + '</head>')
     .replace(root, () => article))
   return `<item><title>${title}</title><link>${url}</link><guid>${url}</guid>
     <pubDate>${new Date(date).toUTCString()}</pubDate>
@@ -45,6 +49,21 @@ write('sitemap.xml', `${xml}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url => `<url><loc>${url}</loc></url>`).join('\n')}</urlset>`)
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${home.href}sitemap.xml\n`)
+// Keep shared links and existing feed subscriptions working after the Pages move.
+if (home.pathname === '/') {
+  const legacy = 'hufenglin385-sketch.github.io/'
+  for (const path of ['', ...posts.map(post => 'notes/' + post.slug + '/')]) {
+    const target = '/' + path
+    mkdirSync('dist/' + legacy + path, {recursive:true})
+    write(legacy + path + 'index.html', `<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${name}</title>${canonical(escape(new URL(path, home).href))}
+<script>location.replace('${target}' + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
+</head><body><a href="${target}">前往新地址</a></body></html>`)
+  }
+  write(legacy + 'feed.xml', readFileSync('dist/feed.xml'))
+}
 write('.nojekyll', '')
 write('404.html', `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
