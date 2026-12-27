@@ -12,7 +12,7 @@ try{
     const errors=[]
     page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
     page.setDefaultTimeout(4500)
-    await page.goto('http://127.0.0.1:4187'+prefix)
+    await page.goto('http://127.0.0.1:4187'+prefix+'#life')
     await page.waitForSelector('.front img')
     await page.locator('.deckNav').getByLabel('下一张照片').click()
     assert.match(await page.locator('.deckNav span').innerText(),/02/)
@@ -39,6 +39,7 @@ try{
     }
     await page.keyboard.press('Escape')
     console.log('Verified all 21 titles, file IDs, and full-size views')
+    await page.locator('nav a[href$="#writing"]').click()
     await page.locator('.entry').nth(2).click()
     await page.reload()
     await page.waitForSelector('.article h1')
@@ -48,7 +49,7 @@ try{
     await page.waitForSelector('.article h1')
     assert.equal(new URL(page.url()).pathname,prefix+'notes/leave-a-little-space/')
     await page.locator('.article>a').first().click()
-    await page.waitForSelector('.front img')
+    await page.waitForSelector('.entry')
     assert.equal(new URL(page.url()).pathname,prefix)
     assert.deepEqual(errors,[])
     console.log('Subpath, legacy navigation and reduced motion OK')

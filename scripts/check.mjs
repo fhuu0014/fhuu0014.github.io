@@ -10,13 +10,13 @@ if(fs.existsSync('.legacy/content.json')){
 const browser=await chromium.launch({channel:'chrome'})
 try{
 for(const [width,height] of [[1440,960],[390,844],[768,1024],[320,720]]){
-  const page=await browser.newPage({viewport:{width,height},hasTouch:width<760,permissions:['clipboard-read','clipboard-write']})
+  const page=await browser.newPage({viewport:{width,height},hasTouch:width<=760,permissions:['clipboard-read','clipboard-write']})
   page.setDefaultTimeout(3500)
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('response',r=>{if(r.status()>=400) errors.push(r.url())})
   await page.goto(base)
-  await page.waitForSelector('.front img')
+  await page.waitForSelector('.intro h1')
   await page.waitForTimeout(1100)
   await page.screenshot({path:'output/playwright/home-'+width+'.png'})
   const fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)
@@ -24,12 +24,22 @@ for(const [width,height] of [[1440,960],[390,844],[768,1024],[320,720]]){
   const button=name=>page.getByRole('button',{name,exact:true})
   const stack=page.locator('.stack')
   assert(!/马来西亚|Malaysia|莫纳什|AI AGENT DEVELOPER/.test(await page.locator('body').innerText()))
-  assert((await page.locator('h1').innerText()).includes('Fenglin Hu'))
-  assert((await stack.boundingBox()).y>height)
+  assert((await page.locator('h1').innerText()).includes('胡枫林'))
+  assert.equal(await stack.count(),0)
+  assert.equal(await page.locator('nav a').count(),4)
+  assert.equal(await page.locator('.resume .job').count(),4)
+  assert.equal(await page.locator('.cover header time').count(),0)
+  assert.equal(await page.locator('link[rel="icon"]').getAttribute('href'),'data:,')
+  await page.locator('.links a[href="#experience"]').click()
+  await page.waitForFunction(()=>document.activeElement.id==='experience')
+  await page.locator('footer button').click()
+  if(width<=760)await button('导航菜单').click()
+  await page.locator('nav a[href$="#life"]').click()
+  await page.waitForSelector('.front img')
   await stack.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
   const bounds=await stack.boundingBox()
   const x=bounds.x+bounds.width/2, y=bounds.y+bounds.height/2
-  if(width<760){
+  if(width<=760){
     const client=await page.context().newCDPSession(page)
     const swipe=(type,delta)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:x+delta,y}]})
     await swipe('touchStart',0)
@@ -64,7 +74,7 @@ for(const [width,height] of [[1440,960],[390,844],[768,1024],[320,720]]){
     assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),value)
   }
   await page.keyboard.press('Escape')
-  if(width<760)await button('导航菜单').click()
+  if(width<=760)await button('导航菜单').click()
   await page.locator('nav a').nth(1).click()
   await page.waitForTimeout(850)
   for (const [i,phrase] of ['权限','98%','压缩','游标'].entries()){
@@ -73,6 +83,8 @@ for(const [width,height] of [[1440,960],[390,844],[768,1024],[320,720]]){
     assert((await details.innerText()).includes(phrase))
     await page.locator('.job button').nth(i).click()
   }
+  if(width<=760)await button('导航菜单').click()
+  await page.locator('nav a[href$="#writing"]').click()
   await page.locator('.entry').first().click()
   await page.waitForSelector('.article h1')
   if(width===1440)await page.screenshot({path:'output/playwright/article.png'})
@@ -89,7 +101,7 @@ for(const [width,height] of [[1440,960],[390,844],[768,1024],[320,720]]){
   await page.waitForSelector('.article h1')
   assert.equal(await page.locator('h1').innerText(),posts[0].title)
   await page.locator('.article>a').first().click()
-  await page.waitForSelector('.front img')
+  await page.waitForSelector('.entry')
   assert.deepEqual(errors,[])
   console.log(width,'OK')
   await page.close()

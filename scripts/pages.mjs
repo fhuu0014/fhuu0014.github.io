@@ -67,5 +67,6 @@ if (home.pathname === '/') {
 write('.nojekyll', '')
 write('404.html', `<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>404 | ${name}</title><body style="background:#000028;color:white;padding:12vw;font-family:sans-serif">
-<h1>404 · 找不到这个页面</h1><a style="color:#00ffb9" href="${escape(home.pathname)}">返回首页</a></body></html>`)
+<title>找不到页面 | ${name}</title>
+<style>body{margin:0;background:#68d5d4;color:#101918;padding:14vh 9vw;font:18px Arial,"Microsoft YaHei",sans-serif}h1{font-size:clamp(96px,19vw,240px);letter-spacing:-.07em;margin:0}a{color:inherit;text-underline-offset:5px}</style></head>
+<body><h1>404</h1><p>这个地址下没有页面。</p><a href="${escape(home.pathname)}">← 返回首页</a></body></html>`)
